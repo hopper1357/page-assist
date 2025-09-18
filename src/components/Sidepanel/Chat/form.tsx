@@ -23,6 +23,7 @@ import { handleChatInputKeyDown } from "@/utils/key-down"
 import { getIsSimpleInternetSearch } from "@/services/search"
 import { useStorage } from "@plasmohq/storage/hook"
 import { useFocusShortcuts } from "@/hooks/keyboard"
+import { PageSource } from "./PageSource"
 
 type Props = {
   dropedFile: File | undefined
@@ -257,6 +258,7 @@ export const SidepanelForm = ({ dropedFile }: Props) => {
               />
             </div>
             <div>
+              {chatMode === "rag" && <PageSource />}
               <div className="flex">
                 <form
                   onSubmit={form.onSubmit(async (value) => {
